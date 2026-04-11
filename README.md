@@ -102,20 +102,20 @@ foreach ($document->molecules as $molecule) {
 
 ## Supported CSML Features
 
-| Feature | Elements | Status |
-|---------|----------|--------|
-| Atoms | `<atom>`, `<atom-list>` | Supported |
-| Bonds | `<bond>`, `<bond-chain>` | Supported |
-| Ring systems | `<ring>`, `<fused-ring>` | Supported |
-| Groups & fragments | `<group>`, `<group-ref>`, `<anchor>`, `<attach>` | Supported |
-| Repeat units | `<repeat>`, `<connector>`, `<cap>` | Supported |
-| Branching | `<branch>` | Supported |
-| Copolymers | `<copolymer>` | Supported |
-| Coordinates | `<coordinates>`, `<point>` | Supported |
-| Metadata | `<meta>` | Supported |
-| Implicit hydrogens | `implicit-h="auto"` | Supported |
-| Stereochemistry | `chirality`, `stereo` attributes | Parsed |
-| Geometry constraints | `<angle>`, `<torsion>`, `<length>` | Parsed |
+| Feature              | Elements                                         | Status    |
+|----------------------|--------------------------------------------------|-----------|
+| Atoms                | `<atom>`, `<atom-list>`                          | Supported |
+| Bonds                | `<bond>`, `<bond-chain>`                         | Supported |
+| Ring systems         | `<ring>`, `<fused-ring>`                         | Supported |
+| Groups & fragments   | `<group>`, `<group-ref>`, `<anchor>`, `<attach>` | Supported |
+| Repeat units         | `<repeat>`, `<connector>`, `<cap>`               | Supported |
+| Branching            | `<branch>`                                       | Supported |
+| Copolymers           | `<copolymer>`                                    | Supported |
+| Coordinates          | `<coordinates>`, `<point>`                       | Supported |
+| Metadata             | `<meta>`                                         | Supported |
+| Implicit hydrogens   | `implicit-h="auto"`                              | Supported |
+| Stereochemistry      | `chirality`, `stereo` attributes                 | Parsed    |
+| Geometry constraints | `<angle>`, `<torsion>`, `<length>`               | Parsed    |
 
 ### Bond Rendering Styles
 
@@ -184,15 +184,14 @@ The renderer follows **skeletal formula** conventions by default:
 
 ## Why CSML?
 
-| Feature | CSML | SMILES | MOL/SDF | CML | InChI |
-|---------|------|--------|---------|-----|-------|
-| Human-readable | Yes | Yes | No | Yes | No |
-| Polymer repeat units | Yes | No | Partial | No | No |
-| Copolymer patterns | Yes | No | No | No | No |
-| 3D geometry | Yes | No | Yes | Yes | No |
-| Reusable fragments | Yes | No | No | Partial | No |
-| Extensible (namespaces) | Yes | No | No | Yes | No |
-| End-group specification | Yes | No | No | No | No |
+| Feature                 | CSML | SMILES | MOL/SDF | CML     | InChI |
+|-------------------------|------|--------|---------|---------|-------|
+| Human-readable          | Yes  | Yes    | No      | Yes     | No    |
+| Polymer repeat units    | Yes  | No     | Partial | No      | No    |
+| Copolymer patterns      | Yes  | No     | No      | No      | No    |
+| Reusable fragments      | Yes  | No     | No      | Partial | No    |
+| Extensible (namespaces) | Yes  | No     | No      | Yes     | No    |
+| End-group specification | Yes  | No     | No      | No      | No    |
 
 CSML separates **topology** (what is connected to what) from **geometry** (angles, lengths) and from **presentation** (how to draw it), making it uniquely suited for polymer science, materials engineering, and structural chemistry applications where existing formats fall short.
 
