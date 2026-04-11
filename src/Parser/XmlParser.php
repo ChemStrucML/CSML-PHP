@@ -149,7 +149,7 @@ final readonly class XmlParser
 
     private function parseAtomLists(\SimpleXMLElement $xml, Molecule $molecule): void
     {
-        foreach ($xml->{'atom-list'} as $listXml) {
+        foreach ($this->children($xml, 'atom-list') as $listXml) {
             foreach ($this->expandAtomList($listXml) as $atom) {
                 $molecule->addAtom($atom);
             }
@@ -196,7 +196,7 @@ final readonly class XmlParser
 
     private function parseBondChains(\SimpleXMLElement $xml, Molecule $molecule): void
     {
-        foreach ($xml->{'bond-chain'} as $chainXml) {
+        foreach ($this->children($xml, 'bond-chain') as $chainXml) {
             $bonds = $this->bondChainExpander->expand(
                 atomList: (string) $chainXml['atoms'],
                 order: BondOrder::from((string) $chainXml['order']),
@@ -251,7 +251,7 @@ final readonly class XmlParser
 
     private function parseFusedRings(\SimpleXMLElement $xml, Molecule $molecule): void
     {
-        foreach ($xml->{'fused-ring'} as $fusedXml) {
+        foreach ($this->children($xml, 'fused-ring') as $fusedXml) {
             $molecule->addFusedRing(new FusedRing(
                 ringIds: preg_split('/\s+/', trim((string) $fusedXml['rings'])) ?: [],
                 sharedAtoms: preg_split('/\s+/', trim((string) $fusedXml['shared-atoms'])) ?: [],
@@ -286,7 +286,7 @@ final readonly class XmlParser
 
     private function parseGroupRefs(\SimpleXMLElement $xml, Molecule $molecule): void
     {
-        foreach ($xml->{'group-ref'} as $refXml) {
+        foreach ($this->children($xml, 'group-ref') as $refXml) {
             $groupRef = $this->parseGroupRef($refXml);
             $molecule->addGroupRef($groupRef);
             $this->groupResolver->resolve($groupRef, $molecule);
@@ -438,6 +438,21 @@ final readonly class XmlParser
     }
 
     /**
+     * Typed accessor for hyphenated child element names. PHPStan's
+     * SimpleXMLElement stubs (on older 2.x releases pinned by
+     * --prefer-lowest) widen `$xml->{$name}` to `mixed`, so go through
+     * this helper whenever the element name can't be written as a
+     * PHP identifier.
+     */
+    private function children(\SimpleXMLElement $xml, string $name): \SimpleXMLElement
+    {
+        /** @var \SimpleXMLElement $children */
+        $children = $xml->{$name};
+
+        return $children;
+    }
+
+    /**
      * @return array{atoms: array<string, Atom>, bonds: list<Bond>}
      */
     private function parseAtomGraph(\SimpleXMLElement $xml): array
@@ -448,7 +463,7 @@ final readonly class XmlParser
             $atoms[$atom->id] = $atom;
         }
 
-        foreach ($xml->{'atom-list'} as $listXml) {
+        foreach ($this->children($xml, 'atom-list') as $listXml) {
             foreach ($this->expandAtomList($listXml) as $atom) {
                 $atoms[$atom->id] = $atom;
             }
@@ -459,7 +474,7 @@ final readonly class XmlParser
             $bonds[] = $this->parseBond($bondXml);
         }
 
-        foreach ($xml->{'bond-chain'} as $chainXml) {
+        foreach ($this->children($xml, 'bond-chain') as $chainXml) {
             $chainBonds = $this->bondChainExpander->expand(
                 atomList: (string) $chainXml['atoms'],
                 order: BondOrder::from((string) $chainXml['order']),
