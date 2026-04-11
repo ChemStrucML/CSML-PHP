@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+  <molecule id="naphthalene" name="Naphthalene">
+    <atom-list element="C" prefix="C" from="1" to="10" />
+    <ring id="ring_a" size="6" aromatic="true">
+      <member atom="C1" />
+      <member atom="C2" />
+      <member atom="C3" />
+      <member atom="C4" />
+      <member atom="C5" />
+      <member atom="C6" />
+    </ring>
+    <ring id="ring_b" size="6" aromatic="true">
+      <member atom="C5" />
+      <member atom="C6" />
+      <member atom="C7" />
+      <member atom="C8" />
+      <member atom="C9" />
+      <member atom="C10" />
+    </ring>
+    <fused-ring rings="ring_a ring_b" shared-atoms="C5 C6" />
+  </molecule>
+</csml>

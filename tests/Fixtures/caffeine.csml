@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+  <molecule id="caffeine" name="Caffeine">
+    <atom id="N1" element="N" />
+    <atom id="C2" element="C" />
+    <atom id="N3" element="N" />
+    <atom id="C4" element="C" />
+    <atom id="C5" element="C" />
+    <atom id="C6" element="C" />
+    <atom id="N7" element="N" />
+    <atom id="C8" element="C" />
+    <atom id="N9" element="N" />
+    <atom id="O2" element="O" />
+    <atom id="O6" element="O" />
+    <atom id="C1m" element="C" />
+    <atom id="C3m" element="C" />
+    <atom id="C7m" element="C" />
+
+    <bond from="C4" to="C5" order="double" />
+    <bond from="C8" to="N9" order="double" />
+    <bond from="C2" to="O2" order="double" />
+    <bond from="C6" to="O6" order="double" />
+    <bond from="N1" to="C1m" order="single" />
+    <bond from="N3" to="C3m" order="single" />
+    <bond from="N7" to="C7m" order="single" />
+
+    <ring id="pyrimidinedione" size="6">
+      <member atom="C6" />
+      <member atom="C5" />
+      <member atom="C4" />
+      <member atom="N3" />
+      <member atom="C2" />
+      <member atom="N1" />
+    </ring>
+    <ring id="imidazole" size="5">
+      <member atom="C5" />
+      <member atom="N7" />
+      <member atom="C8" />
+      <member atom="N9" />
+      <member atom="C4" />
+    </ring>
+    <fused-ring rings="pyrimidinedione imidazole" shared-atoms="C4 C5" />
+  </molecule>
+</csml>

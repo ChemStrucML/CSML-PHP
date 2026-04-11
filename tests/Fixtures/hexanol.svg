@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0.00 0.00 351.77 100.00" width="352" height="100">
+  <line x1="71.96" y1="50.00" x2="31.00" y2="26.35" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="318.67" y1="27.56" x2="279.81" y2="50.00" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="279.81" y1="50.00" x2="227.85" y2="20.00" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="227.85" y1="20.00" x2="175.88" y2="50.00" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="175.88" y1="50.00" x2="123.92" y2="20.00" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="123.92" y1="20.00" x2="71.96" y2="50.00" stroke="#000000" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="20.00" y="20.00" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="14.0" fill="#000000"><tspan>H</tspan><tspan>O</tspan></text>
+  <text x="331.77" y="20.00" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="14.0" fill="#000000"><tspan>C</tspan><tspan>H</tspan><tspan dy="3.5" font-size="9.8">3</tspan><tspan dy="-3.5"></tspan></text>
+</svg>

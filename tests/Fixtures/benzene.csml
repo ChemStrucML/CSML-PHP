@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+  <molecule id="benzene" name="Benzene">
+    <atom-list element="C" prefix="C" from="1" to="6" />
+    <ring id="benz" size="6" aromatic="true">
+      <member atom="C1" />
+      <member atom="C2" />
+      <member atom="C3" />
+      <member atom="C4" />
+      <member atom="C5" />
+      <member atom="C6" />
+    </ring>
+  </molecule>
+</csml>

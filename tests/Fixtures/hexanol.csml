@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+  <molecule id="1-hexanol" name="1-Hexanol">
+    <atom-list element="C" prefix="C" from="1" to="6" />
+    <atom id="O1" element="O" />
+    <bond-chain atoms="C1 C2 C3 C4 C5 C6" order="single" />
+    <bond from="C6" to="O1" order="single" />
+  </molecule>
+</csml>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+  <molecule id="nylon6" name="Nylon-6 (Polycaprolactam)">
+    <repeat id="caprolactam" n="n" end-groups="open">
+      <atom id="N1" element="N" />
+      <atom-list element="C" prefix="C" from="1" to="5" />
+      <atom id="C6" element="C" />
+      <atom id="O1" element="O" />
+      <bond from="N1" to="C1" order="single" />
+      <bond-chain atoms="C1 C2 C3 C4 C5 C6" order="single" />
+      <bond from="C6" to="O1" order="double" />
+      <connector head="N1" tail="C6" bond-order="single" />
+      <cap position="head">
+        <atom id="H_end" element="H" />
+        <bond from="H_end" to="N1" order="single" />
+      </cap>
+      <cap position="tail">
+        <atom id="O_end" element="O" />
+        <atom id="H_end2" element="H" />
+        <bond from="C6" to="O_end" order="single" />
+        <bond from="O_end" to="H_end2" order="single" />
+      </cap>
+    </repeat>
+  </molecule>
+</csml>

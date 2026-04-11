@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<csml version="0.1">
+    <molecule id="polyamide66" name="Polyamid 6.6">
+        <repeat n="n" end-groups="open">
+            <atom id="N1" element="N" />
+            <atom-list element="C" prefix="C" from="1" to="6" />
+            <atom id="N2" element="N" />
+            <atom-list element="C" prefix="C" from="7" to="11" />
+            <atom id="O1" element="O" />
+            <atom id="C12" element="C" />
+            <atom id="O2" element="O" />
+            <bond from="N1" to="C1" order="single" />
+            <bond-chain atoms="C1 C2 C3 C4 C5 C6" order="single" />
+            <bond from="C6" to="N2" order="single" />
+            <bond from="N2" to="C7" order="single" />
+            <bond from="C7" to="O1" order="double" />
+            <bond-chain atoms="C7 C8 C9 C10 C11 C12" order="single" />
+            <bond from="C12" to="O2" order="double" />
+            <connector head="N1" tail="C12" bond-order="single" />
+        </repeat>
+    </molecule>
+</csml>

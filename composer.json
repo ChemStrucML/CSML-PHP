@@ -1,9 +1,12 @@
 {
-    "name": "renfordt/php-skeleton",
-    "description": "Dummy text",
+    "name": "renfordt/csml-parser",
+    "description": "PHP parser and SVG renderer for Chemical Structure Markup Language (CSML)",
     "type": "library",
     "require": {
-        "php": "^8.4"
+        "php": "^8.4",
+        "ext-simplexml": "*",
+        "ext-dom": "*",
+        "ext-libxml": "*"
     },
     "require-dev": {
         "phpstan/phpstan": "^2.1",
@@ -13,9 +16,17 @@
         "laravel/pint": "^1.19"
     },
     "license": "MIT",
+    "bin": [
+        "bin/csml-render"
+    ],
     "autoload": {
         "psr-4": {
-            "Renfordt\\UnitLib\\": "src/"
+            "ChemStrucML\\Csml\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ChemStrucML\\Csml\\Tests\\": "tests/"
         }
     },
     "authors": [
@@ -31,6 +42,7 @@
         "test:lint": "pint --test",
         "test:types": "phpstan analyse --ansi",
         "test:unit": "phpunit",
+        "fixtures:update": "php tools/update-fixtures.php",
         "test": [
             "@test:refacto",
             "@test:lint",

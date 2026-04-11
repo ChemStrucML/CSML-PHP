@@ -1,0 +1,223 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+$autoload = null;
+foreach ([
+    __DIR__ . '/../../../autoload.php',  // installed as vendor/renfordt/csml-parser/bin/csml-render
+    __DIR__ . '/../vendor/autoload.php', // dev checkout
+] as $candidate) {
+    if (file_exists($candidate)) {
+        $autoload = $candidate;
+        break;
+    }
+}
+if ($autoload === null) {
+    fwrite(STDERR, "Unable to locate composer autoload. Run 'composer install' first.\n");
+    exit(1);
+}
+require $autoload;
+
+use ChemStrucML\Csml\Config\RenderConfig;
+use ChemStrucML\Csml\CsmlRenderer;
+
+function usage(): never
+{
+    echo <<<'USAGE'
+    Usage:
+      csml-render <input.csml> [output.svg] [options]
+      csml-render --inline "<csml xml>" [output.svg] [options]
+      csml-render --fixture <name> [output.svg] [options]   (dev checkout only)
+
+    Options:
+      --bond-length <float>        Bond length in pixels (default: 60)
+      --bond-width <float>         Bond stroke width (default: 1.5)
+      --font-size <float>          Font size (default: 14)
+      --padding <float>            Padding around diagram (default: 20)
+      --show-all-carbons           Show all carbon symbols
+      --no-implicit-h              Hide implicit hydrogens
+      --no-color                   Disable CPK atom colours
+      --bg <color>                 Background colour (default: transparent)
+      --open                       Open the SVG in the default browser/viewer after saving
+      --stdout                     Print SVG to stdout instead of saving
+      --help                       Show this help
+
+    If output.svg is omitted the file is written next to the input as <input>.svg
+    (or render_out.svg when using --inline / --fixture without an explicit output).
+
+    USAGE;
+    exit(0);
+}
+
+function err(string $msg): never
+{
+    fwrite(STDERR, "\e[31mError:\e[0m $msg\n");
+    exit(1);
+}
+
+function info(string $msg): void
+{
+    fwrite(STDERR, "\e[36m>\e[0m $msg\n");
+}
+
+$args = array_slice($argv, 1);
+
+if ($args === [] || in_array('--help', $args, true) || in_array('-h', $args, true)) {
+    usage();
+}
+
+$mode         = 'file';
+$inputValue   = null;
+$outputPath   = null;
+$toStdout     = false;
+$openAfter    = false;
+
+$bondLength        = 60.0;
+$bondWidth         = 1.5;
+$doubleBondSpacing = 4.0;
+$fontSize          = 14.0;
+$padding           = 20.0;
+$showAllCarbons    = false;
+$showImplicitH     = true;
+$useColoredAtoms   = true;
+$bgColor           = 'transparent';
+
+$positional = [];
+
+for ($i = 0; $i < count($args); $i++) {
+    $a = $args[$i];
+    switch ($a) {
+        case '--inline':
+            $mode = 'inline';
+            $inputValue = $args[++$i] ?? err('--inline requires a value');
+            break;
+        case '--fixture':
+            $mode = 'fixture';
+            $inputValue = $args[++$i] ?? err('--fixture requires a value');
+            break;
+        case '--bond-length':
+            $bondLength = (float) ($args[++$i] ?? err('--bond-length requires a value'));
+            break;
+        case '--bond-width':
+            $bondWidth = (float) ($args[++$i] ?? err('--bond-width requires a value'));
+            break;
+        case '--font-size':
+            $fontSize = (float) ($args[++$i] ?? err('--font-size requires a value'));
+            break;
+        case '--padding':
+            $padding = (float) ($args[++$i] ?? err('--padding requires a value'));
+            break;
+        case '--bg':
+            $bgColor = $args[++$i] ?? err('--bg requires a value');
+            break;
+        case '--show-all-carbons':
+            $showAllCarbons = true;
+            break;
+        case '--no-implicit-h':
+            $showImplicitH = false;
+            break;
+        case '--no-color':
+            $useColoredAtoms = false;
+            break;
+        case '--open':
+            $openAfter = true;
+            break;
+        case '--stdout':
+            $toStdout = true;
+            break;
+        default:
+            if (str_starts_with($a, '--')) {
+                err("Unknown option: $a");
+            }
+            $positional[] = $a;
+    }
+}
+
+if ($mode === 'file') {
+    $inputValue = $positional[0] ?? err('No input file specified.');
+    $outputPath = $positional[1] ?? null;
+} else {
+    $outputPath = $positional[0] ?? null;
+}
+
+$fixturesDir = __DIR__ . '/../tests/Fixtures';
+
+$xml = match ($mode) {
+    'inline'  => $inputValue,
+    'fixture' => (static function (string $name) use ($fixturesDir): string {
+        if (!is_dir($fixturesDir)) {
+            err('--fixture mode is only available when running from a source checkout.');
+        }
+        $path = $fixturesDir . '/' . $name . '.csml';
+        if (!file_exists($path)) {
+            $available = implode(', ', array_map(
+                static fn (string $f): string => basename($f, '.csml'),
+                glob($fixturesDir . '/*.csml') ?: []
+            ));
+            err("Fixture '$name' not found. Available: $available");
+        }
+
+        return (string) file_get_contents($path);
+    })($inputValue),
+    'file' => (static function (string $path): string {
+        if (!file_exists($path)) {
+            err("File not found: $path");
+        }
+
+        return (string) file_get_contents($path);
+    })($inputValue),
+};
+
+if ($outputPath === null && !$toStdout) {
+    $outputPath = match ($mode) {
+        'file'    => preg_replace('/\.csml$/i', '', (string) $inputValue) . '.svg',
+        default   => getcwd() . '/render_out.svg',
+    };
+}
+
+$config = new RenderConfig(
+    bondLength: $bondLength,
+    bondWidth: $bondWidth,
+    doubleBondSpacing: $doubleBondSpacing,
+    fontSize: $fontSize,
+    padding: $padding,
+    showAllCarbons: $showAllCarbons,
+    showImplicitHydrogens: $showImplicitH,
+    useColoredAtoms: $useColoredAtoms,
+    backgroundColor: $bgColor,
+);
+
+$renderer = new CsmlRenderer($config);
+
+try {
+    info('Parsing CSML…');
+    $document = $renderer->parse($xml);
+    info(sprintf(
+        'Parsed: %d molecule(s), %d total atom(s)',
+        count($document->molecules),
+        array_sum(array_map(static fn ($m) => count($m->atoms), $document->molecules))
+    ));
+
+    info('Running layout + SVG render…');
+    $svg = $renderer->render($document);
+} catch (Throwable $e) {
+    err(get_class($e) . ': ' . $e->getMessage() . "\n" . $e->getTraceAsString());
+}
+
+if ($toStdout) {
+    echo $svg;
+} else {
+    file_put_contents((string) $outputPath, $svg);
+    $size = number_format(strlen($svg) / 1024, 1);
+    info("Saved {$size} KB → $outputPath");
+
+    if ($openAfter) {
+        $cmd = match (PHP_OS_FAMILY) {
+            'Darwin'  => 'open ' . escapeshellarg((string) $outputPath),
+            'Windows' => 'start "" ' . escapeshellarg((string) $outputPath),
+            default   => 'xdg-open ' . escapeshellarg((string) $outputPath),
+        };
+        exec($cmd);
+    }
+}
