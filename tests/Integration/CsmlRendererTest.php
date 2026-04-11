@@ -115,9 +115,10 @@ final class CsmlRendererTest extends TestCase
     public function testFixtureSnapshot(string $csmlPath, string $svgPath): void
     {
         $actual = $this->renderer->renderFile($csmlPath);
+        $expected = (string) file_get_contents($svgPath);
         self::assertSame(
-            file_get_contents($svgPath),
-            $actual,
+            str_replace("\r\n", "\n", $expected),
+            str_replace("\r\n", "\n", $actual),
             sprintf('Rendered SVG for %s drifted from committed snapshot', basename($csmlPath)),
         );
     }
