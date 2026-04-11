@@ -7,7 +7,7 @@ CSML is an XML-based markup language for describing molecular structures with fu
 ## Installation
 
 ```bash
-composer require renfordt/csml-parser
+composer require chemstrucml/csml-parser
 ```
 
 ### Requirements
