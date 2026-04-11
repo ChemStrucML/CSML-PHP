@@ -1,5 +1,5 @@
 {
-    "name": "renfordt/csml-parser",
+    "name": "chemstrucml/csml-parser",
     "description": "PHP parser and SVG renderer for Chemical Structure Markup Language (CSML)",
     "type": "library",
     "require": {
